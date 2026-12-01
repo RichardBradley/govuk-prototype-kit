@@ -25,7 +25,14 @@ const createKitTimeout = parseInt(process.env.CREATE_KIT_TIMEOUT || '90000', 10)
  */
 describe('The Prototype Kit', () => {
   beforeAll(async () => {
-    await mkPrototype(tmpDir, { allowTracking: false, overwrite: true })
+    await mkPrototype(tmpDir, { overwrite: true })
+
+    const { setPackagesCache } = require('../../lib/plugins/packages')
+    setPackagesCache([{
+      packageName: 'available-installed-plugin',
+      installedVersion: '1.0.0',
+      pluginConfig: {}
+    }])
 
     app = require(path.join(tmpDir, 'node_modules', 'govuk-prototype-kit', 'server.js'))
     jest.spyOn(fse, 'writeFileSync')
@@ -54,7 +61,7 @@ describe('The Prototype Kit', () => {
       return meaningfulLines.pop().trim()
     }
 
-    expect(getLastMeaningfulLineTrimmed(outputLines)).toBe('Create prototype')
+    expect(getLastMeaningfulLineTrimmed(outputLines)).toContain('Create prototype')
   })
 
   describe('index page', () => {

@@ -5,15 +5,15 @@ const path = require('path')
 const { waitForApplication, createFile, deleteFile, replaceInFile, restoreStarterFiles } = require('../../utils')
 
 const appStylesPath = path.join('app', 'assets', 'sass')
-const appStylesFolder = path.join(Cypress.env('projectFolder'), appStylesPath)
+const appStylesFolder = path.join(Cypress.expose('projectFolder'), appStylesPath)
 
 const settingsStyle = path.join(appStylesFolder, 'settings.scss')
 
 const RED = 'rgb(255, 0, 0)'
 const GREEN = 'rgb(0, 255, 0)'
 
-const settingsContent = `$govuk-brand-colour: ${RED}`
-const changedSettingsContent = `$govuk-brand-colour: ${GREEN}`
+const settingsContent = `$govuk-functional-colours: (brand: ${RED});`
+const changedSettingsContent = `$govuk-functional-colours: (brand: ${GREEN});`
 
 describe('watching settings.scss', () => {
   afterEach(restoreStarterFiles)
